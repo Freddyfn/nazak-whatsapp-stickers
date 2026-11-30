@@ -1,0 +1,20 @@
+services:
+  nazak:
+    # For prebuilt multi-arch images (amd64 + arm64, recommended on low-RAM VPS):
+    # replace `build: .` with `image: ghcr.io/freddyfn/nazak-whatsapp-stickers:latest`
+    build: .
+    container_name: nazak-bot
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      AUTH_DIR: /app/storage/auth_info
+      DATA_DIR: /app/storage/data
+      HEALTH_PORT: "8080"
+      FFMPEG_PATH: /usr/bin/ffmpeg
+      FFPROBE_PATH: /usr/bin/ffprobe
+    volumes:
+      - ./auth_info:/app/storage/auth_info
+      - ./data:/app/storage/data

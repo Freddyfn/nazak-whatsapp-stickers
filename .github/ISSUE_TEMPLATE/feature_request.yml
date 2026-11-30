@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest a new WhatsApp sticker capability or improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe the feature
+      description: What sticker creation, editing, pack, or deployment workflow would you like to add?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Use case / example command
+      description: Optional example of how a user would trigger it in WhatsApp or the web panel.
